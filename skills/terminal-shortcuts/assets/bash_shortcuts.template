@@ -1,8 +1,0 @@
-# ~/.bash_shortcuts
-# Formato: alias nombre='comando'   # descripción breve
-
-f() { awk -F'#' '/^alias / { n=$1; sub(/^alias /,"",n); sub(/=.*/,"",n); d=$2; sub(/^ +/,"",d); printf "  %-20s %s\n", n, d }' "$HOME/.bash_shortcuts"; }
-
-alias opencode-config='code ~/.config/opencode/opencode.jsonc'  # Edita la config de OpenCode con VS Code
-alias bashrc='code ~/.bash_shortcuts'                            # Edita los atajos de terminal
-alias rbash='exec bash'                                          # Reinicia Bash y recarga los atajos

@@ -1,0 +1,7 @@
+# >>> shortcuts >>>
+f() { awk -F'#' '/^alias / && $2 ~ /[^ ]/ { n=$1; sub(/^alias /,"",n); sub(/=.*/,"",n); d=$2; sub(/^ +/,"",d); printf "  %-20s %s\n", n, d }' "$HOME/.bashrc"; }
+
+alias opencode-config='code ~/.config/opencode/opencode.jsonc'  # Edita la config de OpenCode con VS Code
+alias bashrc='code ~/.bashrc'                                    # Edita este archivo con VS Code
+alias rbash='exec bash'                                          # Reinicia Bash y recarga los atajos
+# <<< shortcuts <<<

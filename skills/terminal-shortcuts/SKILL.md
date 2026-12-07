@@ -11,49 +11,34 @@ description: Crea y gestiona atajos de terminal (aliases) en Git Bash y deja el 
 - El usuario quiere escribir `f` y ver todos sus atajos.
 - Configurar por primera vez los atajos en una máquina.
 
-## ¿Qué es `~/.bash_shortcuts`?
+## ¿Dónde se guardan los atajos?
 
-Es un archivo de texto propio (no viene con Git Bash) donde se guardan los
-atajos como un script Bash normal: aliases. `~/.bashrc` lo carga
-al abrir la terminal.
-
-El nombre es solo una convención:
-
-- El prefijo `_` lo agrupa con archivos de configuración.
-- `shortcuts` significa "atajos".
-- Podría llamarse `~/.bash_aliases`; usamos `~/.bash_shortcuts` para no
-  mezclarlo con otros archivos.
+Todo va directamente en `~/.bashrc`, el archivo de configuración principal de
+Bash. No hay archivo adicional: al abrir una terminal, Bash carga ese archivo
+y los atajos quedan disponibles.
 
 ## Archivos
 
-- `~/.bash_shortcuts` — atajos gestionados (fuente de verdad).
-- `~/.bashrc` — carga el archivo anterior.
+- `~/.bashrc` — configuración principal; aquí viven los atajos.
 - `~/.bash_profile` — asegura que `.bashrc` se cargue en Git Bash.
 - En Git Bash (Windows), `~` es `C:\Users\<usuario>`.
 
 ## Instalación inicial
 
-1. Si no existe `~/.bash_shortcuts`, créalo copiando
-   `assets/bash_shortcuts.template`. El template incluye el atajo `f` que
-   lista los atajos; es un atajo normal y se puede editar como cualquier otro.
-2. Añade a `~/.bashrc`, si no está ya:
-
-   ```bash
-   # >>> shortcuts >>>
-   [ -f "$HOME/.bash_shortcuts" ] && . "$HOME/.bash_shortcuts"
-   # <<< shortcuts <<<
-   ```
-
-3. Si Git Bash no carga `.bashrc`, añade a `~/.bash_profile`:
+1. Añade el contenido de `assets/bashrc.template` al final de `~/.bashrc`.
+   El template incluye el atajo `f` que lista los atajos; es un atajo normal
+   y se puede editar como cualquier otro.
+2. Si Git Bash no carga `.bashrc`, añade a `~/.bash_profile`:
 
    ```bash
    [ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
    ```
 
-4. Recarga la configuración: `source ~/.bashrc`
-5. Verifica: `f` y `type <atajo>`
+3. Recarga la configuración: `source ~/.bashrc`
+4. Verifica: `f` y `type <atajo>`
 
-No dupliques bloques: busca el marcador `# >>> shortcuts >>>` antes de añadir.
+No dupliques líneas: busca el bloque `# >>> shortcuts >>>` en `~/.bashrc`
+antes de añadir.
 
 ## Añadir un atajo
 
@@ -65,8 +50,7 @@ alias ia='cd ~/Escritorio/DEV/IA'  # Abre el repo IA
 
 Reglas:
 
-- Un alias por línea, al final de `~/.bash_shortcuts`; no sobrescribas los
-  existentes.
+- Un alias por línea, al final de `~/.bashrc`; no sobrescribas los existentes.
 - Nombre único; no redefinas comandos del sistema.
 - Comillas simples para comandos fijos.
 - Descripción breve (máximo ~60 caracteres) después de `#`.
@@ -78,7 +62,7 @@ solo lista líneas que empiezan por `alias`.
 
 ## Verificación
 
-- `bash -n ~/.bash_shortcuts` termina sin errores.
+- `bash -n ~/.bashrc` termina sin errores.
 - `f` lista el atajo nuevo con su descripción.
 - `type <atajo>` confirma que existe.
 - Abre una terminal nueva y repite `f` para confirmar que persiste.
