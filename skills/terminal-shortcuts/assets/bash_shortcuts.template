@@ -1,7 +1,8 @@
 # ~/.bash_shortcuts
 # Formato: alias nombre='comando'   # descripción breve
 
-f() { grep '^alias ' "$HOME/.bash_shortcuts" | sed 's/^alias /  /'; }
+f() { awk -F'#' '/^alias / { n=$1; sub(/^alias /,"",n); sub(/=.*/,"",n); d=$2; sub(/^ +/,"",d); printf "  %-20s %s\n", n, d }' "$HOME/.bash_shortcuts"; }
 
-alias ll='ls -lah'                 # Lista archivos en detalle
-alias ia='cd ~/Escritorio/DEV/IA'  # Abre el repo IA
+alias opencode-config='code ~/.config/opencode/opencode.jsonc'  # Edita la config de OpenCode con VS Code
+alias bash='code ~/.bash_shortcuts'                              # Edita los atajos de terminal
+alias rbash='exec bash'                                          # Reinicia Bash y recarga los atajos
