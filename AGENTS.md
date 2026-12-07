@@ -9,7 +9,7 @@ Repositorio de instrucciones y skills reutilizables para agentes de IA
   del proyecto en la mayoría de herramientas.
 - Las skills viven en `skills/<id>/SKILL.md` y se cargan bajo demanda cuando la
   tarea coincide con su `description`.
-- `CLAUDE.md` solo importa este archivo (`@AGENTS.md`) para Claude Code.
+- Claude Code (≥ 2.1.277) lee este archivo directamente si no existe `CLAUDE.md`.
 
 ## Índice de skills
 
