@@ -16,6 +16,7 @@ Repositorio de instrucciones y skills reutilizables para agentes de IA
 | ID | Cuándo usar |
 | --- | --- |
 | `example-skill` | Referencia de formato; genera un README para un proyecto |
+| `terminal-shortcuts` | Crea atajos de terminal en Git Bash y los lista con `f` |
 
 Mantén esta tabla actualizada cada vez que añadas una skill.
 

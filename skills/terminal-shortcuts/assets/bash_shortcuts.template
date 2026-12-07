@@ -1,0 +1,49 @@
+# ~/.bash_shortcuts
+# Atajos gestionados por la skill terminal-shortcuts.
+# Cada atajo debe llevar una línea anterior: "# desc: ...".
+
+# desc: Lista los atajos gestionados (usa "f -a" para ver todos los aliases)
+f() {
+  local file="$HOME/.bash_shortcuts"
+
+  if [ "$1" = "-a" ]; then
+    echo "Todos los aliases activos:"
+    alias -p
+    echo
+  fi
+
+  if [ ! -f "$file" ]; then
+    echo "No existe $file"
+    return 1
+  fi
+
+  echo "Atajos gestionados:"
+  awk '
+    /^#[[:space:]]*desc:/ {
+      desc = $0
+      sub(/^#[[:space:]]*desc:[[:space:]]*/, "", desc)
+      next
+    }
+    /^alias[[:space:]]/ {
+      name = $0
+      sub(/^alias[[:space:]]+/, "", name)
+      sub(/=.*/, "", name)
+      printf "  %-18s %s\n", name, (desc == "" ? "(sin descripción)" : desc)
+      desc = ""
+      next
+    }
+    /^[A-Za-z0-9_-]+[[:space:]]*\(\)/ {
+      name = $0
+      sub(/[[:space:]]*\(.*/, "", name)
+      printf "  %-18s %s\n", name, (desc == "" ? "(sin descripción)" : desc)
+      desc = ""
+      next
+    }
+    {
+      if ($0 !~ /^[[:space:]]*#/ && $0 !~ /^[[:space:]]*$/) desc = ""
+    }
+  ' "$file"
+}
+
+# desc: Lista archivos en detalle
+alias ll='ls -lah'
