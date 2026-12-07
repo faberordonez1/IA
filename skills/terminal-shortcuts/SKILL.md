@@ -1,6 +1,6 @@
 ---
 name: terminal-shortcuts
-description: Crea y gestiona atajos de terminal (aliases y funciones) en Git Bash, con un comando `f` que lista todos los atajos y su descripción. Úsala cuando el usuario pida un alias, atajo, abreviatura de comandos o configurar Git Bash/.bashrc.
+description: Crea y gestiona atajos de terminal (aliases y funciones) en Git Bash y deja el atajo `f` para listarlos con su descripción. Úsala cuando el usuario pida un alias, atajo, abreviatura de comandos o configurar Git Bash/.bashrc.
 ---
 
 # Atajos de terminal para Git Bash
@@ -34,7 +34,8 @@ El nombre es solo una convención:
 ## Instalación inicial
 
 1. Si no existe `~/.bash_shortcuts`, créalo copiando
-   `assets/bash_shortcuts.template`.
+   `assets/bash_shortcuts.template`. El template incluye el atajo `f` que
+   lista los atajos; es un atajo normal y se puede editar como cualquier otro.
 2. Añade a `~/.bashrc`, si no está ya:
 
    ```bash
@@ -81,13 +82,6 @@ Reglas:
 - La descripción va justo en la línea anterior, sin indentación.
 - Recarga con `source ~/.bashrc`.
 - Si el usuario no da descripción, propón una y confírmala antes de escribir.
-
-## Listar atajos
-
-- `f` → atajos gestionados en `~/.bash_shortcuts`, con su descripción.
-- `f -a` → además, todos los aliases activos de la sesión.
-
-Si un atajo no tiene descripción, aparece como `(sin descripción)`.
 
 ## Verificación
 
