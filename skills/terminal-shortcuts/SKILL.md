@@ -1,6 +1,6 @@
 ---
 name: terminal-shortcuts
-description: Crea y gestiona atajos de terminal (aliases) en Git Bash y deja el atajo `f` para listarlos con su descripción. Úsala cuando el usuario pida un alias, atajo, abreviatura de comandos o configurar Git Bash/.bashrc.
+description: Define y gestiona atajos de terminal (aliases) en Git Bash, con el formato y el atajo `f` que lista cada atajo con su descripción. Úsala cuando el usuario pida un alias, atajo, abreviatura de comandos o configurar Git Bash/.bashrc.
 ---
 
 # Atajos de terminal para Git Bash
@@ -8,58 +8,57 @@ description: Crea y gestiona atajos de terminal (aliases) en Git Bash y deja el 
 ## Cuándo usar
 
 - Crear, editar o listar aliases en Git Bash.
+- Definir cómo deben escribirse los atajos.
 - El usuario quiere escribir `f` y ver todos sus atajos.
-- Configurar por primera vez los atajos en una máquina.
 
-## ¿Dónde se guardan los atajos?
+## ¿Dónde se guardan?
 
-Todo va directamente en `~/.bashrc`, el archivo de configuración principal de
-Bash. No hay archivo adicional: al abrir una terminal, Bash carga ese archivo
-y los atajos quedan disponibles.
+En `~/.bashrc`, el archivo de configuración principal de Bash. En Git Bash
+(Windows), `~` es `C:\Users\<usuario>`.
 
-## Archivos
+## Definición obligatoria
 
-- `~/.bashrc` — configuración principal; aquí viven los atajos.
-- `~/.bash_profile` — asegura que `.bashrc` se cargue en Git Bash.
-- En Git Bash (Windows), `~` es `C:\Users\<usuario>`.
+Los atajos se escriben en `~/.bashrc` con este formato exacto:
 
-## Instalación inicial
+```bash
+alias nombre='comando'  # descripción breve
+```
 
-1. **Obligatorio**: añade el contenido de `assets/bashrc.template` al final de
-   `~/.bashrc`. No improvises otro formato: el template define el bloque `f`
-   y la convención de descripciones. El atajo `f` es uno más y se puede
-   editar como cualquier otro.
-2. Si Git Bash no carga `.bashrc`, añade a `~/.bash_profile`:
+Reglas:
 
-   ```bash
-   [ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
-   ```
+- Un alias por línea.
+- La descripción va después de `#`, en la misma línea.
+- Nombre único; no redefinir comandos del sistema.
+- Comillas simples para comandos fijos.
 
-3. Recarga la configuración: `source ~/.bashrc`
-4. Verifica: `f` y `type <atajo>`
+### Bloque de atajos
 
-No dupliques líneas: busca el bloque `# >>> shortcuts >>>` en `~/.bashrc`
-antes de añadir.
+El siguiente bloque debe estar al final de `~/.bashrc`:
+
+```bash
+# >>> shortcuts >>>
+f() { awk -F'#' '/^alias / && $2 ~ /[^ ]/ { n=$1; sub(/^alias /,"",n); sub(/=.*/,"",n); d=$2; sub(/^ +/,"",d); printf "  %-20s %s\n", n, d }' "$HOME/.bashrc"; }
+
+alias nombre='comando'  # descripción breve
+# <<< shortcuts <<<
+```
+
+La función `f` muestra cada atajo y su descripción, sin imprimir el comando.
 
 ## Añadir un atajo
 
-**La descripción es obligatoria** y va como comentario al final de la línea:
+1. Añade una línea dentro del bloque `# >>> shortcuts >>>` de `~/.bashrc`.
+2. Usa el formato `alias nombre='comando'  # descripción`.
+3. Recarga con `source ~/.bashrc`.
+4. Verifica con `f`.
+
+Ejemplo:
 
 ```bash
 alias ia='cd ~/Escritorio/DEV/IA'  # Abre el repo IA
 ```
 
-Reglas:
-
-- Un alias por línea, al final de `~/.bashrc`; no sobrescribas los existentes.
-- Nombre único; no redefinas comandos del sistema.
-- Comillas simples para comandos fijos.
-- Descripción breve (máximo ~60 caracteres) después de `#`.
-- Recarga con `source ~/.bashrc`.
-- Si el usuario no da descripción, propón una y confírmala antes de escribir.
-
-Para comandos con argumentos, define una función y añádela al archivo; `f`
-solo lista líneas que empiezan por `alias`.
+Si el usuario no da descripción, propón una y confírmala antes de escribir.
 
 ## Verificación
 
