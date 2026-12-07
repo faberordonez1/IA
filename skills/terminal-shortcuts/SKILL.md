@@ -25,9 +25,10 @@ y los atajos quedan disponibles.
 
 ## Instalación inicial
 
-1. Añade el contenido de `assets/bashrc.template` al final de `~/.bashrc`.
-   El template incluye el atajo `f` que lista los atajos; es un atajo normal
-   y se puede editar como cualquier otro.
+1. **Obligatorio**: añade el contenido de `assets/bashrc.template` al final de
+   `~/.bashrc`. No improvises otro formato: el template define el bloque `f`
+   y la convención de descripciones. El atajo `f` es uno más y se puede
+   editar como cualquier otro.
 2. Si Git Bash no carga `.bashrc`, añade a `~/.bash_profile`:
 
    ```bash
