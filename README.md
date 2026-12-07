@@ -20,18 +20,37 @@ IA/
 
 ## Uso
 
-Abre este repo con tu herramienta de IA, o referencia su `AGENTS.md` desde la
-configuración de instrucciones de la app:
+Abre este repo con tu herramienta de IA o referencia su `AGENTS.md` desde la
+configuración de instrucciones de la app.
+
+Ejemplo genérico (apps que solo aceptan texto):
 
 ```
-Lee y aplica /ruta/a/IA/AGENTS.md.
+Lee /ruta/a/IA/AGENTS.md y sigue sus instrucciones. Cuando la tarea coincida
+con una skill del índice, abre y aplica su `skills/<id>/SKILL.md`.
 ```
 
-Si la app soporta imports:
+### OpenCode
 
+En `opencode.jsonc`, global (`~/.config/opencode/opencode.jsonc`) o del proyecto:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["/ruta/a/IA/AGENTS.md"],
+  "skills": ["/ruta/a/IA/skills"]
+}
 ```
+
+### Claude Code
+
+En `CLAUDE.md`, global (`~/.claude/CLAUDE.md`) o del proyecto:
+
+```md
 @/ruta/a/IA/AGENTS.md
 ```
+
+Si tu versión no soporta imports, usa el ejemplo genérico de arriba.
 
 ## Crear una skill
 
